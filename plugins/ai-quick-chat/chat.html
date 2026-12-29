@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'"
+    />
+    <title>AI 快聊</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="toolbar" aria-label="聊天窗口工具栏">
+      <div class="window-actions">
+        <button
+          id="hide"
+          class="icon-button"
+          title="隐藏并保留页面"
+          aria-label="隐藏窗口"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14" />
+          </svg>
+        </button>
+        <button
+          id="pin"
+          class="icon-button"
+          aria-pressed="false"
+          title="窗口始终置顶"
+          aria-label="置顶窗口"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 3h6m-5 0v6l-4 5v2h12v-2l-4-5V3M12 16v5" />
+          </svg>
+        </button>
+      </div>
+      <button
+        id="site-switch"
+        popovertarget="tabs"
+        class="site-switch"
+        title="切换 AI 网站"
+        aria-label="切换 AI 网站"
+      >
+        <span id="current-site">DeepSeek</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </button>
+      <div class="window-actions">
+        <button
+          id="more"
+          class="icon-button"
+          popovertarget="actions-menu"
+          title="更多操作"
+          aria-label="更多操作"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="5" cy="12" r="1" />
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+          </svg>
+        </button>
+        <button
+          id="expand"
+          class="icon-button"
+          title="放大或还原窗口"
+          aria-label="放大或还原窗口"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="4" width="14" height="16" rx="3" />
+            <path d="M14 4v16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <nav id="tabs" popover aria-label="AI 网站"></nav>
+    <section id="actions-menu" popover aria-label="更多操作菜单">
+      <p class="menu-caption">当前页面</p>
+      <div id="address" dir="ltr"></div>
+      <button id="home">回到首页</button>
+      <button id="reload">刷新页面</button>
+      <button id="external">在浏览器打开</button>
+      <div class="menu-divider"></div>
+      <button id="manage">管理网站</button>
+      <button id="close" class="danger">关闭窗口</button>
+    </section>
+    <p id="status" role="status" hidden></p>
+    <main id="views" aria-label="聊天网页"></main>
+    <dialog id="settings">
+      <form id="site-form">
+        <div class="dialog-heading">
+          <h2>管理 AI 网站</h2>
+          <button type="button" id="close-settings" aria-label="关闭网站管理">
+            关闭
+          </button>
+        </div>
+        <p class="muted">
+          默认网站在新窗口中打开；各网站分别记住登录与上次对话。
+        </p>
+        <div id="site-list"></div>
+        <h3 id="form-title">添加网站</h3>
+        <label
+          >名称<input
+            id="site-name"
+            required
+            maxlength="30"
+            placeholder="例如 Kimi"
+        /></label>
+        <label
+          >首页地址<input
+            id="site-url"
+            type="url"
+            required
+            placeholder="https://www.kimi.com/"
+        /></label>
+        <label class="checkbox"
+          ><input id="site-default" type="checkbox" />设为默认网站</label
+        >
+        <p id="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button id="cancel-edit" type="button">清空</button
+          ><button class="primary" type="submit">保存网站</button>
+        </div>
+        <p class="muted">
+          支持 HTTPS。网站的免费额度、网络条件及登录限制由网站决定。
+        </p>
+      </form>
+    </dialog>
+    <script type="module" src="chat.js"></script>
+  </body>
+</html>

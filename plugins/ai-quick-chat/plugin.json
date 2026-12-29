@@ -1,0 +1,17 @@
+{
+  "name": "muliminty-ai-quick-chat",
+  "title": "AI 快聊",
+  "description": "快速唤出 AI 网页小窗口，自定义网站并继续上次对话",
+  "version": "0.1.0",
+  "author": "muliminty",
+  "main": "index.html",
+  "preload": "preload.cjs",
+  "logo": "logo.svg",
+  "features": [
+    {
+      "code": "open",
+      "explain": "打开 AI 快聊，继续上次对话",
+      "cmds": ["AI 快聊", "ai chat", "DeepSeek"]
+    }
+  ]
+}
